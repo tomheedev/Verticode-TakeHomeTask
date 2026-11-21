@@ -4,9 +4,10 @@
 
 :root {
     --text: #ffffff;
-    --text-s: #133a30;
-    --bg: #031b15;
-    --bg-s: #133a30;
+    --text-muted: #62a58f;
+    --text-s: #1D5949;
+    --bg: #277763;
+    --bg-s: #1D5949;
     --bg-header: #ffffff;
     --text-header: #031b15;
     --button: #e6314a;
@@ -16,7 +17,7 @@
 }
 
 #root {
-    background-color: var(--bg-s);
+    background-color: var(--bg);
     min-height: 100vh;
 }
 
@@ -25,20 +26,4 @@ header {
     top: 0;
     position: sticky;
     background-color: var(--bg-header);
-}
-
-.button-primary {
-    color: var(--text);
-    background-color: var(--button);
-}
-.button-primary:hover {
-    background-color: var(--button-hover);
-}
-
-.button-secondary {
-    color: var(--text-s);
-    background-color: var(--button-s);
-}
-.button-secondary:hover {
-    background-color: var(--button-s-hover);
 }
