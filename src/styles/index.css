@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --text: #ffffff;
+    --text-s: #133a30;
+    --bg: #031b15;
+    --bg-s: #133a30;
+    --bg-header: #ffffff;
+    --text-header: #031b15;
+    --button: #e6314a;
+    --button-hover: #c21d39;
+    --button-s: #ffffff;
+    --button-s-hover: #e6e6e6;
+}
+
+#root {
+    background-color: var(--bg-s);
+    min-height: 100vh;
+}
+
+header {
+    padding: 16px;
+    top: 0;
+    position: sticky;
+    background-color: var(--bg-header);
+}
+
+.button-primary {
+    color: var(--text);
+    background-color: var(--button);
+}
+.button-primary:hover {
+    background-color: var(--button-hover);
+}
+
+.button-secondary {
+    color: var(--text-s);
+    background-color: var(--button-s);
+}
+.button-secondary:hover {
+    background-color: var(--button-s-hover);
+}
