@@ -1,5 +1,5 @@
 import "../../styles/base-form.css"
-import {IProject} from "../../types/project.ts";
+import {IProject} from "../../models/Project.ts";
 import {SubmitHandler, useForm} from "react-hook-form";
 import {BaseForm} from "../base/BaseForm.tsx";
 import {LabelledBox} from "../base/LabelledBox.tsx";

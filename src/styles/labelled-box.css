@@ -6,6 +6,7 @@
     margin: 16px;
     padding: 24px 64px 24px 64px;
     width: 64em;
+    height: fit-content;
     gap: 24px;
     background-color: var(--bg-s);
     border-radius: 2px;

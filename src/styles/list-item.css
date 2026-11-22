@@ -4,7 +4,7 @@ li {
     display: flex;
     justify-content: space-between;
     padding: 6px;
-    margin: 8px;
+    margin: 0px 0 9px 0;
     gap: 16px;
     border: 2px solid var(--text-muted);
 }

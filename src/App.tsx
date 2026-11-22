@@ -1,9 +1,6 @@
-import {ProjectForm} from "./components/project/ProjectForm.tsx";
-import {IProject} from "./types/project.ts";
+import {IProject} from "./models/Project.ts";
 import {useEffect, useState} from "react";
 import {ProjectList} from "./pages/ProjectList.tsx";
-import {ProjectDetails} from "./pages/ProjectDetails.tsx";
-import {NewProjectForm} from "./components/project/NewProjectForm.tsx";
 
 //Initialize local storage on app load
 const initLocalStorage = () => {
@@ -32,8 +29,7 @@ export default function App() {
                   <img src="/logo.png" height={64} className="h-16 m-auto" />
               </header>
               <div className="flex flex-col items-center justify-center">
-                  <ProjectList projects={projects}/>
-                  <NewProjectForm onSubmit={addProject}/>
+                  <ProjectList onSubmit={addProject} projects={projects}/>
               </div>
           </main>
       </>

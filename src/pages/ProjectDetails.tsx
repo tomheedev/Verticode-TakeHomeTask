@@ -1,5 +1,5 @@
 import {LabelledBox} from "../components/base/LabelledBox.tsx";
-import {IProject} from "../types/project.ts";
+import {IProject} from "../models/Project.ts";
 
 interface ProjectDetailsProps {
     project: IProject;
