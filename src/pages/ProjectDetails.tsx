@@ -1,17 +1,29 @@
-import "../styles/project-details.css"
+import {LabelledBox} from "../components/base/LabelledBox.tsx";
+import {IProject} from "../types/project.ts";
 
-export function ProjectDetails() {
-  return (
-    <div className={"wrapper"}>
-        <p>Project Details</p>
-        <p>Start Date</p>
-        <div className="flex justify-between">
-            <h1>Title</h1>
-            <h1>Owner</h1>
-        </div>
-        <p>Status</p>
-        <hr/>
-        <p>Description</p>
-    </div>
-  )
+interface ProjectDetailsProps {
+    project: IProject;
+}
+
+export function ProjectDetails(props: ProjectDetailsProps) {
+    return (
+        <LabelledBox label={"Project Details"}>
+            <p>Status</p>
+            <div className="flex justify-between">
+                <h1>{props.project.title}</h1>
+                <div className="flex items-center">
+                    <img src="/person.png" width={32}/>
+                    <p>{props.project.owner}</p>
+                </div>
+            </div>
+            <p>StartDate</p>
+            <hr/>
+            <div className="flex items-start gap-2">
+                <img src="/description.png" width={32}/>
+                <p className="text-wrap">
+                    {props.project.description}
+                </p>
+            </div>
+        </LabelledBox>
+    )
 }

@@ -1,0 +1,33 @@
+.box {
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    margin: 16px;
+    padding: 24px 64px 24px 64px;
+    width: 64em;
+    gap: 24px;
+    background-color: var(--bg-s);
+    border-radius: 2px;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.2);
+}
+
+.box-label {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+hr {
+    border-block-width: 1px;
+    border-color: var(--text-muted);
+}
+
+.box-content {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 24px;
+    gap: 24px;
+    overflow-wrap: anywhere;
+    text-justify: auto;
+}

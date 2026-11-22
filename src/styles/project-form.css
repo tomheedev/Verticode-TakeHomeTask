@@ -1,0 +1,21 @@
+.inlineEditable {
+    box-sizing: border-box;
+    field-sizing: content;
+    width: 100%;
+}
+
+input, textarea {
+    background-color: #054c3e;
+}
+
+input {
+    resize: none;
+    width: 100%;
+}
+
+textarea {
+    resize: none !important;
+    field-sizing: content;
+    min-width: 100%;
+    width: 100%;
+}

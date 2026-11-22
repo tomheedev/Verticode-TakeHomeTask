@@ -1,0 +1,10 @@
+li {
+    border-radius: 2px;
+    background-color: var(--bg);
+    display: flex;
+    justify-content: space-between;
+    padding: 6px;
+    margin: 8px;
+    gap: 16px;
+    border: 2px solid var(--text-muted);
+}
