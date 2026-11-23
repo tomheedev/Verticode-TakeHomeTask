@@ -18,7 +18,7 @@
 }
 
 #root {
-    background-color: var(--bg);
+    background-color: var(--bg-s);
     text-decoration-thickness: 50em;
     min-height: 100vh;
 }
@@ -42,6 +42,7 @@ h2 {
 }
 
 p {
+    font-weight: 500;
     display: inline-block;
 }
 
@@ -57,6 +58,8 @@ button.primary {
 
 .modal {
     display: none;
+    align-items: center;
+    justify-content: center;
     position: fixed;
     z-index: 1;
     left: 0;
@@ -65,4 +68,15 @@ button.primary {
     height: 100%;
     overflow: auto;
     background-color: rgba(0, 0, 0, 0.4);
+}
+
+.highlight:hover {
+    background-color: var(--text-muted);
+}
+
+[contenteditable=true]:empty:before {
+    color: var(--text-muted);
+    content: attr(placeholder);
+    pointer-events: none;
+    display: block;
 }

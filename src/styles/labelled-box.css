@@ -4,18 +4,18 @@
     flex-direction: column;
     box-sizing: border-box;
     margin: 16px;
-    padding: 24px 64px 24px 64px;
+    padding: 24px 48px 8px 48px;
     width: 64em;
     height: fit-content;
-    gap: 24px;
-    background-color: var(--bg-s);
-    border-radius: 2px;
+    background-color: var(--bg);
+    border-radius: 3px;
     box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.2);
 }
 
 .box-label {
     font-size: 18px;
     font-weight: 600;
+    padding-bottom: 16px;
     color: var(--text-muted);
 }
 
@@ -28,7 +28,7 @@ hr {
     display: flex;
     flex-direction: column;
     padding-bottom: 24px;
-    gap: 24px;
+    gap: 18px;
     overflow-wrap: anywhere;
     text-justify: auto;
 }

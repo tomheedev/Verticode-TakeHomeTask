@@ -1,15 +1,18 @@
 import {IProject} from "../../models/Project.ts";
 import "../../styles/list-item.css"
 
-export function ProjectListItem(project: IProject) {
+interface ProjectListItemProps {
+    project: IProject;
+    selectProject: (project: IProject) => void;
+}
+
+export function ProjectListItem(props: ProjectListItemProps) {
     return (
-        <li style={{justifyItems: "center"}}>
-            <p style={{maxWidth: "200px"}}>{project.title || "Title"}</p>
-            <p>{project.owner || "Owner"}</p>
-            <p>{project.startDate || "StartDate"}</p>
-            <p>{project.status || "Status"}</p>
-            <button>
-                <img src="/open.png" width={24}/>
+        <li className={"flex justify-between"}>
+            <p>{props.project.title || "Title"}</p>
+            <p>{props.project.status || "Status"}</p>
+            <button onClick={() => props.selectProject(props.project)}>
+                <img src="/preview.png" width={24}/>
             </button>
         </li>
     )

@@ -1,9 +1,10 @@
 import {IProject} from "../models/Project.ts";
 import {ProjectListItem} from "../components/project/ProjectListItem.tsx";
 import {LabelledBox} from "../components/base/LabelledBox.tsx";
-import {NewProjectForm} from "../components/project/NewProjectForm.tsx";
+import {ProjectFormModal} from "../components/project/ProjectFormModal.tsx";
 import {SubmitHandler} from "react-hook-form";
 import {useState} from "react";
+import {ProjectPreview} from "../components/project/ProjectPreview.tsx";
 
 interface ProjectListProps
 {
@@ -12,23 +13,43 @@ interface ProjectListProps
 }
 
 export function ProjectList(props: ProjectListProps) {
-    const listItems = props.projects.map(project =>
-        <ProjectListItem {...project}/>);
-
     const [modalDisplay, setModalDisplay] = useState("none");
+    const [currentProject, setCurrentProject] = useState<IProject | null>(null);
+
+    const selectProject = (project: IProject) => {
+        setCurrentProject(project);
+        console.log(currentProject);
+    }
+
+    const listItems = props.projects.map(project =>
+        <ProjectListItem project={project} selectProject={selectProject}/>);
 
     return (
         <>
-            <NewProjectForm onSubmit={props.onSubmit} isModal={true} displayMode={modalDisplay}/>
+            <ProjectFormModal onSubmit={props.onSubmit} displayMode={modalDisplay}/>
             <LabelledBox
                 label={"Project List"}
-                style={{width: "64em"}}>
+                style={{width: "64em", margin: "0", minHeight: "100vh", height: "auto"}}>
                 <button
-                    onClick={() => setModalDisplay(modalDisplay == "block" ? "none" : "block")}
+                    style={{marginTop: "18px", alignSelf: "start"}}
+                    onClick={() => setModalDisplay(modalDisplay == "flex" ? "none" : "flex")}
                     className={"primary"}>
-                    Create
+                    Add
                 </button>
-                <ul>{listItems}</ul>
+                <div
+                    className="flex items-start gap-2"
+                    style={{width: "100%", height: "100%"}}>
+                    <div style={{flex: "2"}}>
+                        <ul style={{borderBottom: "2px solid var(--text-muted)"}}>{listItems}</ul>
+                        <div style={{display: "flex", alignItems: "center", justifyContent: "center", marginTop: "16px", color: "var(--text-muted)"}}>
+                            { listItems.length == 0 && <p>Add a New Project</p>}
+                        </div>
+                    </div>
+
+                    <div style={{flex: "2"}}>
+                        <ProjectPreview project={currentProject}/>
+                    </div>
+                </div>
             </LabelledBox>
         </>
     )
