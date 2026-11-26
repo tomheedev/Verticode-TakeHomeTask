@@ -5,13 +5,12 @@
 }
 
 input, textarea {
-    background-color: #054c3e;
+    background-color: rgb(5 76 62 / 0);
 }
 
 input {
     resize: none;
     width: 100%;
-    backgroundColor: "#054c3e"
 }
 
 textarea {

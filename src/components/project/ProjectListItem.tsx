@@ -1,5 +1,4 @@
-import {IProject} from "../../models/Project.ts";
-import "../../styles/list-item.css"
+import {IProject, StatusDisplayText} from "../../models/Project.ts";
 
 interface ProjectListItemProps {
     project: IProject;
@@ -8,9 +7,11 @@ interface ProjectListItemProps {
 
 export function ProjectListItem(props: ProjectListItemProps) {
     return (
-        <li className={"flex justify-between"}>
+        <li
+            style={{borderBottom: "2px solid var(--text-muted)"}}
+            className={"flex justify-between p-2"}>
             <p>{props.project.title || "Title"}</p>
-            <p>{props.project.status || "Status"}</p>
+            <p>{StatusDisplayText[props.project.status] || "Status"}</p>
             <button onClick={() => props.selectProject(props.project)}>
                 <img src="/preview.png" width={24}/>
             </button>

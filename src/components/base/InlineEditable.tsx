@@ -12,13 +12,13 @@ export function InlineEditable(props: InlineEditableProps) {
     return (
         <section {...props}>
             { props.isActive ?
-                <div>
+                <>
                     {props.children}
-                </div>
+                </>
                 :
                 <div>
-                    <span style={{whiteSpace: "pre-wrap"}}>
-                        {props.text}
+                    <span>
+                        {props.text || props.placeholder}
                     </span>
                 </div>
             }

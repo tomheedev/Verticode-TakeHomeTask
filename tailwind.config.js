@@ -7,6 +7,16 @@ export default {
         manrope: ["Manrope", "sans-serif"],
       },
       colors: {
+        'bg-primary': '#277763',
+        'bg-secondary': '#1D5949',
+        'text-primary': '#e6fff5',
+        'text-secondary': '#62a58f',
+        'text-static': '#b2cfbc',
+        'text-s': '#031b15',
+        'button': '#e6314a',
+        'button-hover': '#c21d39',
+        'button-s': '#1D5949',
+        'button-s-hover': '#133A30',
         green: {
           DEFAULT: "#133A30",
           50: "#81D6C0",

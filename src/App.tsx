@@ -1,6 +1,10 @@
 import {IProject} from "./models/Project.ts";
 import {useEffect, useState} from "react";
 import {ProjectList} from "./pages/ProjectList.tsx";
+import {LocalizationProvider} from "@mui/x-date-pickers";
+import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
+import {BrowserRouter, Routes, Route} from "react-router-dom";
+import {ProjectDetails} from "./components/project/ProjectDetails.tsx";
 
 //Initialize local storage on app load
 const initLocalStorage = () => {
@@ -23,15 +27,18 @@ export default function App() {
     }, [projects]);
 
     return (
-      <>
+      <BrowserRouter>
           <main className="flex flex-col">
-              <header>
-                  <img src="/logo.png" height={64} className="h-16 m-auto" />
-              </header>
+              <div className="p-2 top-0 position-sticky bg-white">
+                  <img src="/logo.png" className="h-16 m-auto" />
+              </div>
               <div className="flex flex-col items-center justify-center">
-                  <ProjectList onSubmit={addProject} projects={projects}/>
+                  <Routes>
+                      <Route path="/" element={<ProjectList onSubmit={addProject} projects={projects}/>}/>
+                      <Route path="/d" element={<ProjectDetails/>}/>
+                  </Routes>
               </div>
           </main>
-      </>
+      </BrowserRouter>
   );
 }
