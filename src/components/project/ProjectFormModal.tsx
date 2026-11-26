@@ -1,4 +1,3 @@
-import {LabelledBox} from "../base/LabelledBox.tsx";
 import {SubmitHandler, useForm} from "react-hook-form";
 import {IProject} from "../../models/Project.ts";
 
@@ -13,12 +12,12 @@ const defaultFormValues: IProject = {
 }
 
 export function ProjectFormModal(props: ProjectFormProps) {
-    const {register, handleSubmit, reset} = useForm<IProject>();
+    const {register, handleSubmit, reset, getValues} = useForm<IProject>();
 
     const modal = document.getElementById("modal");
 
     window.onclick = function(event){
-        if (event.target == modal) {
+        if (event.target == modal && JSON.stringify(getValues()) == JSON.stringify(defaultFormValues)) {
             reset(defaultFormValues);
             props.setDisplayMode("none");
         }
@@ -27,121 +26,51 @@ export function ProjectFormModal(props: ProjectFormProps) {
     return (
         <form
             id="modal"
-            className="modal"
+            className="modal modal-animation modal-background"
             style={{display: props.displayMode}}
             onSubmit={handleSubmit(data => {
                 props.onSubmit(data);
                 reset(defaultFormValues);
                 props.setDisplayMode("none");
             })}>
-            <LabelledBox
-                label={"New Project"}
-                style={{width: "48em"}}>
-
-                <div className="flex justify-between pt-2 pb-1">
-                    {/*Title*/}
-                    <span className="text-2xl">
-                        <input
-                            type="text"
-                            className="bg-transparent outline-none placeholder:text-text-secondary"
-                            placeholder="Project Title"
-                            {...register("title")}/>
-                    </span>
-
-                    <div className="justify-end text-right space-y-3">
-                        {/*Owner*/}
-                        <div>
+            <div
+                className="text-text-primary rounded-xl bg-bg-primary h-fit w-[42em]">
+                <div className="flex justify-end p-3">
+                    <input className="borderless-input text-2xl w-full"
+                           placeholder={"Title"}
+                           {...register("title")}/>
+                </div>
+                <div className=" flex pb-3 p-3 border-t-2 border-b-2 border-text-secondary">
+                    {/*Description*/}
+                    <textarea
+                        className="borderless-input bg-bg-secondary w-full resize-none mr-3"
+                        placeholder="Project Description"
+                        {...register("description")}/>
+                    <div className="w-2/6">
+                        <div className="meta-data-input-container">
                             <input
-                                type="text"
-                                className="bg-transparent outline-none text-right placeholder:text-text-secondary"
-                                placeholder="Owner"
+                                className="bordered-input"
+                                placeholder={"Status"}
+                                {...register("status")}/>
+                            <input
+                                className="bordered-input"
+                                placeholder={"Owner"}
                                 {...register("owner")}/>
-                        </div>
-
-                        {/*Status*/}
-                        <div>
-                            <select
-                                id="status"
-                                className="bg-transparent text-right placeholder:text-text-secondary"
-                                {...register("status")}>
-                                <option value={""} disabled selected>Status</option>
-                                <option value={"toDo"}>To Do</option>
-                                <option value={"inProgress"}>In Progress</option>
-                                <option value={"completed"}>Compeleted</option>
-                            </select>
-                        </div>
-
-                        {/*Date*/}
-                        <div>
                             <input
                                 type="date"
-                                className="bg-transparent outline-none text-right  placeholder:text-text-secondary"
+                                className="bordered-input [text-autospace:normal]"
+                                placeholder={"Date"}
                                 {...register("startDate")}/>
                         </div>
-
                     </div>
                 </div>
 
-                <hr/>
-
-                {/*Description*/}
-                <div style={{display: "inline", float: "left"}}>
-                    <textarea
-                        className="bg-transparent outline-none w-full pt-2 resize-none placeholder:text-text-secondary h-28"
-                        placeholder="Project Description"
-                        {...register("description")}/>
-                </div>
-
                 {/*Save Button*/}
-                <div className="flex items-center gap-2 justify-between">
-                    <button className={"input-secondary"}  onClick={() => {props.setDisplayMode("none"); reset(defaultFormValues)}} type="button">Close</button>
-                    <button className={"input-primary"} type="submit">Save</button>
+                <div className="flex justify-between pr-3 pl-3 p-1">
+                    <button className={"button-secondary"} onClick={() => {props.setDisplayMode("none"); reset(defaultFormValues)}} type="button">Close</button>
+                    <button className={"button-primary"} type="submit">Save</button>
                 </div>
-            </LabelledBox>
+            </div>
         </form>
     )
 }
-
-// <div className="flex-col items-end space-y-5 mt-4 mb-4">
-//     {/*Title*/}
-//     <input
-//         type="text"
-//         className="bg-transparent border-none outline-none placeholder:text-text-secondary"
-//         placeholder="Project Title"
-//         {...register("title")}/>
-//
-//     {/*Owner*/}
-//     <div className="flex items-center">
-//         <input
-//             type="text"
-//             className="bg-transparent border-none outline-none placeholder:text-text-secondary"
-//             placeholder="Owner"
-//             {...register("owner")}/>
-//     </div>
-//
-//     {/*Status & Start Date*/}
-//     <select
-//         id="status"
-//         className="bg-transparent border-none outline-none placeholder:text-text-secondary"
-//         {...register("status")}>
-//         <option value={""} disabled selected>Status</option>
-//         <option value={"toDo"}>To Do</option>
-//         <option value={"inProgress"}>In Progress</option>
-//         <option value={"completed"}>Compeleted</option>
-//     </select>
-//     <br/>
-//     <input
-//         type="date"
-//         className="bg-transparent border-none outline-none placeholder:text-text-secondary mb-4"
-//         {...register("startDate")}/>
-// </div>
-//
-// <hr/>
-//
-// {/*Description*/}
-// <div style={{display: "inline", float: "left"}}>
-//                     <textarea
-//                         className="bg-transparent border-none outline-none w-full p-2 resize-none placeholder:text-text-secondary h-32"
-//                         placeholder="Project Description"
-//                         {...register("description")}/>
-// </div>

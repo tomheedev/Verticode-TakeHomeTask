@@ -1,6 +1,5 @@
 import {IProject, StatusDisplayText} from "../models/Project.ts";
 import {ProjectListItem} from "../components/project/ProjectListItem.tsx";
-import {LabelledBox} from "../components/base/LabelledBox.tsx";
 import {ProjectFormModal} from "../components/project/ProjectFormModal.tsx";
 import {SubmitHandler} from "react-hook-form";
 import {useState} from "react";
@@ -13,7 +12,10 @@ interface ProjectListProps
 }
 
 export function ProjectList(props: ProjectListProps) {
+    //Manages modal display
     const [modalDisplayMode, setModalDisplayMode] = useState("none");
+
+    //TODO: These should be moved into an app context
     const [currentProject, setCurrentProject] = useState<IProject | null>(null);
 
     const selectProject = (project: IProject) => {
@@ -26,50 +28,50 @@ export function ProjectList(props: ProjectListProps) {
     return (
         <>
             <ProjectFormModal onSubmit={props.onSubmit} displayMode={modalDisplayMode} setDisplayMode={setModalDisplayMode}/>
-            <LabelledBox
-                label={"Project List"}
-                style={{width: "64em", margin: "0", minHeight: "100vh", height: "auto"}}>
+            <div className="content-container p-8">
+                <div className="text-2xl w-full">Project List</div>
                 <div className="flex justify-end">
                     <button
-                        className={"input-primary mt-2"}
+                        className={"button-primary"}
                         onClick={() => setModalDisplayMode(modalDisplayMode == "flex" ? "none" : "flex")}>
                         Add
                     </button>
                 </div>
-                <div
-                    className="flex items-start gap-2 border-t-2 border-text-secondary">
-                    <div style={{flex: "2"}}>
+                <div className="flex items-start gap-2 border-t-2 border-text-secondary pt-2">
+                    <div className="flex-1">
                         { listItems.length == 0 ?
                             <div className="flex flex-col items-center justify-center mt-2 text-text-secondary">
                                 { listItems.length == 0 && <h1 style={{fontSize: "18px"}}>Add a New Project</h1>}
                             </div> :
-                            <table className="w-full text-left mt-2">
-                                <thead className="text-text-secondary">
-                                <tr>
-                                    <th>Title</th>
-                                    <th>Status</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                {props.projects.map(item => {
-                                    return (
-                                        <tr key={item.title}>
-                                            <td className="p-1 border-b-2 border-text-secondary">{item.title || "Not Available"}</td>
-                                            <td className="p-1 border-b-2 border-text-secondary">{StatusDisplayText[item.status] || "Not Available"}</td>
-                                            <td className="p-1 border-b-2 border-text-secondary text-end"><button onClick={() => selectProject(item)}><img src="/preview.png" width={24}/></button></td>
+                            <div className="scrollbar">
+                                <table className="w-full text-left mt-2">
+                                    <thead className="text-text-secondary">
+                                        <tr>
+                                            <th>Title</th>
+                                            <th>Status</th>
                                         </tr>
-                                    )
-                                })}
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                    {props.projects.map(item => {
+                                        return (
+                                            <tr key={item.title}>
+                                                <td className="table-data">{item.title || "Not Available"}</td>
+                                                <td className="table-data">{StatusDisplayText[item.status] || "Not Available"}</td>
+                                                <td className="table-data text-end"><button onClick={() => selectProject(item)}><img src="/preview.png" width={24}/></button></td>
+                                            </tr>
+                                        )
+                                    })}
+                                    </tbody>
+                                </table>
+                            </div>
                         }
                     </div>
 
-                    <div style={{flex: "2"}}>
+                    <div className="w-[40%]">
                         <ProjectPreview project={currentProject}/>
                     </div>
                 </div>
-            </LabelledBox>
+            </div>
         </>
     )
 }

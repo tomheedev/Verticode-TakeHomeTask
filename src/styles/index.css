@@ -3,7 +3,65 @@
 @tailwind utilities;
 
 @layer components {
-    .input-primary, .input-secondary {
+    .content-container {
+        @apply text-text-primary bg-bg-primary h-[100vh] w-4/6
+    }
+    .scrollbar {
+        @apply max-h-[50vh]
+        overflow-x-auto
+        [&::-webkit-scrollbar]:w-2
+        [&::-webkit-scrollbar-track]:bg-transparent
+        [&::-webkit-scrollbar-thumb]:bg-text-secondary
+        [&::-webkit-scrollbar-thumb]:rounded-full
+        [&::-webkit-scrollbar-thumb:hover]:bg-text-secondary
+    }
+    .table-data {
+        @apply p-1 border-b-2 border-text-secondary
+    }
+    .bordered-input {
+        @apply w-full
+        text-text-primary
+        focus:bg-bg-secondary
+        border-text-secondary
+        hover:border-bg-secondary
+        focus:border-bg-secondary
+        bg-transparent
+        rounded-lg border-2
+        p-0.5 pl-2
+        outline-none
+        text-left
+        placeholder:text-text-secondary
+    }
+    .borderless-input {
+        @apply
+        text-text-primary
+        focus:bg-bg-secondary
+        border-text-secondary
+        hover:border-bg-secondary
+        focus:border-bg-secondary
+        bg-transparent
+        rounded-lg
+        p-1 pl-2
+        outline-none
+        placeholder:text-text-secondary
+    }
+    .header-input {
+        @apply text-2xl w-full animate-bounce
+        text-text-primary
+        focus:bg-bg-secondary
+        border-text-secondary
+        hover:border-bg-secondary
+        focus:border-bg-secondary
+        bg-transparent
+        rounded-lg
+        p-1 pl-2
+        outline-none
+        placeholder:text-text-secondary
+    }
+    .meta-data-input-container {
+        @apply flex-col justify-end space-y-2 w-full
+    }
+    .button-primary, .button-secondary {
         @apply
         rounded-sm
         p-4
@@ -13,16 +71,30 @@
         outline-none
         text-text-primary
         placeholder:text-text-secondary
+        mt-2 mb-2
     }
-    .input-primary {
+    .button-primary {
         @apply
         bg-button
         hover:bg-button-hover;
     }
-    .input-secondary {
+    .button-secondary {
         @apply
         bg-button-s
         hover:bg-button-s-hover;
+    }
+    .modal-animation {
+        animation: slide-in .1s forwards;
+    }
+    @keyframes slide-in {
+        0% {
+            opacity: 0;
+            transform: translateY(5%);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0%);
+        }
     }
 }
 
@@ -54,42 +126,21 @@ header {
     background-color: var(--bg-header);
 }
 
-h1 {
-    font-weight: 600;
-    font-size: 32px;
-}
-
-button.primary {
-    border-radius: 2px;
-    vertical-align: middle;
-    padding: 6px 18px 6px 18px;
-    text-align: center;
-    background-color: var(--button);
-    width: fit-content;
-    align-self: end;
-}
-
-button.secondary {
-    border-radius: 2px;
-    vertical-align: middle;
-    padding: 6px 18px 6px 18px;
-    text-align: center;
-    background-color: var(--button-s);
-    width: fit-content;
-    align-self: end;
-}
-
 .modal {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
     display: none;
     position: fixed;
     justify-content: center;
-    z-index: 1;
+    z-index: 2;
     padding-top: 100px;
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
     overflow: auto;
-    background-color: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(1px);
 }
+
+.modal-background {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
