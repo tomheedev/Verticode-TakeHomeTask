@@ -9,8 +9,6 @@ export function ProjectList() {
     //Manages modal display
     const [modalDisplayMode, setModalDisplayMode] = useState("none");
 
-    //TODO: These should be moved into an app context
-
     return (
         <>
             <ProjectFormModal displayMode={modalDisplayMode} setDisplayMode={setModalDisplayMode}/>

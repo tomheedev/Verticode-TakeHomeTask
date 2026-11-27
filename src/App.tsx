@@ -4,6 +4,7 @@ import {BrowserRouter, Routes, Route} from "react-router-dom";
 import {ProjectDetails} from "./pages/ProjectDetails.tsx";
 import AppContext, {IAppContext} from "./models/AppContext.ts";
 import {IProject} from "./models/projectSchema.ts";
+import {ProjectDashboard} from "./components/project/ProjectDashboard.tsx";
 
 //Initialize local storage on app load
 const initLocalStorage = () => {
@@ -19,7 +20,7 @@ export default function App() {
     const addProject = (project: IProject) => {
         setProjects([...projects, project]);
     }
-    const selectProject = (id: string) => {
+    const selectProject = (id: string | undefined) => {
         setSelectedProject(projects.find(project => project.id === id));
     }
 
@@ -48,6 +49,7 @@ export default function App() {
                         <Routes>
                             <Route path="/" element={<ProjectList/>}/>
                             <Route path="/details" element={<ProjectDetails/>}/>
+                            <Route path="/dashboard" element={<ProjectDashboard/>}/>
                         </Routes>
                     </div>
                 </main>

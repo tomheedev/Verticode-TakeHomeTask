@@ -7,7 +7,7 @@ export function ProjectPreview() {
     return (
         <div>
             { !context?.selectedProject ?
-                <div className="flex flex-col gap-2 justify-center items-center"
+                <div className="h-auto flex-col gap-2 justify-center items-center"
                      style={{borderRadius: "3px", minHeight:"min-content", height: "190px", padding: "9px", backgroundColor: "var(--bg-s)"}}>
                     <h1 style={{fontSize: "24px", color: "var(--text-muted)"}}>
                         Select a project to preview

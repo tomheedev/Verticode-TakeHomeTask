@@ -34,7 +34,7 @@ export function ProjectFormModal(props: ProjectFormProps) {
                 props.setDisplayMode("none");
             })}>
             <div
-                className="text-text-primary bg-bg-primary h-min rounded-xl w-[42em]">
+                className="text-text-primary bg-bg-primary h-min rounded-xl w-[38em]">
                 <div className="flex flex-col">
                     <div className="justify-end p-3">
                         <input className="borderless-input text-2xl w-full"
