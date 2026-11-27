@@ -4,8 +4,8 @@ export const StatusDisplayText: Record<Status, string> = {
     completed: "Completed", inProgress: "In Progress", toDo: "To Do"
 }
 
-export interface IProject {
-    id: number;
+interface IProject {
+    id: string;
     title: string;
     owner: string;
     status: Status;

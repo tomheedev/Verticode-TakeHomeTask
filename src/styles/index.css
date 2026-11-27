@@ -84,7 +84,7 @@
         hover:bg-button-s-hover;
     }
     .modal-animation {
-        animation: slide-in .1s forwards;
+        animation: slide-in .2s forwards;
     }
     @keyframes slide-in {
         0% {
