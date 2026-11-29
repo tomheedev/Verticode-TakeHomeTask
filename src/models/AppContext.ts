@@ -1,22 +1,13 @@
 import {createContext} from "react";
-import {IProject} from "./projectSchema.ts";
+import {IProject} from "./Project.ts";
 
-//Sub context models?
-export interface IProjectDataContext {
-    projects: IProject[];
-    selectedProject: IProject | undefined;
-    selectProject: (id: string) => void;
-    addProject: (project: IProject) => void;
-}
-
-//Not sure if there's a better way to do this
 export interface IAppContext {
     projects: IProject[];
-    selectedProject: IProject | undefined;
-    selectProject: (id: string) => void;
+    getProjectById: (id: string | undefined) => IProject | undefined;
     addProject: (project: IProject) => void;
+    updateProject: (project: IProject) => void;
 }
 
-const AppContext = createContext<IAppContext | undefined>(undefined);
+export const AppContext = createContext<IAppContext | undefined>(undefined);
 
 export default AppContext;
