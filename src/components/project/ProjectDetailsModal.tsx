@@ -2,7 +2,7 @@ import {useForm} from "react-hook-form";
 import {zodResolver} from '@hookform/resolvers/zod';
 import {useContext, useEffect, useState} from "react";
 import AppContext from "../../models/AppContext.ts";
-import {ProjectType, projectSchema} from "../../models/projectSchema.ts";
+import {ProjectType, ProjectSchema} from "../../models/ProjectSchema.ts";
 import {IProject, StatusDisplayText, StatusTypes} from "../../models/Project.ts";
 
 interface ProjectFormProps {
@@ -19,8 +19,9 @@ const defaultValues: IProject = {
 export function ProjectDetailsModal(props: ProjectFormProps) {
     const context = useContext(AppContext);
 
+    //Form state setup with zod validation
     const {register, handleSubmit, reset, formState: { errors }}
-    = useForm<ProjectType>({resolver: zodResolver(projectSchema)});
+    = useForm<ProjectType>({resolver: zodResolver(ProjectSchema)});
 
     const [isEditable, setIsEditable] = useState(props.selectedProject == undefined);
     const [isNew, setIsNew] = useState(props.selectedProject == undefined);
@@ -54,7 +55,7 @@ export function ProjectDetailsModal(props: ProjectFormProps) {
                 props.setDisplayModal(false);
             })}>
             <div
-                className="text-text-primary bg-bg-primary h-min rounded-xl w-[38em]">
+                className="text-text bg-green h-min rounded-xl w-[38em]">
                 <div className="flex flex-col">
 
                     {/*Title*/}
@@ -67,11 +68,11 @@ export function ProjectDetailsModal(props: ProjectFormProps) {
                     </div>
 
                     {/*Main content inputs*/}
-                    <div className="pb-3 p-3 border-t-2 border-b-2 border-text-secondary">
+                    <div className="pb-3 p-3 border-t-2 border-b-2 border-text-s">
                         <div className="flex min-h-[250px]">
                             {/*Description*/}
                             <textarea
-                                className={`borderless-input bg-bg-secondary w-full resize-none mr-3 ${errors.description ? "!border-2 !border-red-500" : ""}`}
+                                className={`borderless-input bg-green-s w-full resize-none mr-3 ${errors.description ? "!border-2 !border-red-500" : ""}`}
                                 disabled={!isEditable}
                                 placeholder="Project Description"
                                 {...register("description")}/>

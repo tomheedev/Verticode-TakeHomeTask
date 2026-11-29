@@ -1,3 +1,4 @@
+//Enum for project status, helps with type safety
 export const StatusTypes = {
     toDo: "toDo",
     inProgress: "inProgress",
@@ -6,10 +7,6 @@ export const StatusTypes = {
 
 type Status = typeof StatusTypes[keyof typeof StatusTypes];
 
-export const StatusDisplayText: Record<Status, string> = {
-    completed: "Completed", inProgress: "In Progress", toDo: "To Do"
-}
-
 export interface IProject {
     id: string | undefined;
     title: string;
@@ -17,4 +14,9 @@ export interface IProject {
     status: Status;
     description: string;
     startDate: string;
+}
+
+//Mapping for status display text in UI
+export const StatusDisplayText: Record<Status, string> = {
+    completed: "Completed", inProgress: "In Progress", toDo: "To Do"
 }

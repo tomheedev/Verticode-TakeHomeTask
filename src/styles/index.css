@@ -4,36 +4,36 @@
 
 @layer components {
     .content-container {
-        @apply text-text-primary bg-bg-primary h-[100vh] w-4/6 min-w-[500px]
+        @apply text-text bg-green h-[100vh] w-4/6 min-w-[500px]
     }
     .bordered-input {
         @apply w-full
-        text-text-primary
-        focus:bg-bg-secondary
-        border-text-secondary
-        hover:border-bg-secondary
-        focus:border-bg-secondary
-        disabled:border-text-secondary
+        text-text
+        focus:bg-green-s
+        border-text-s
+        hover:border-green-s
+        focus:border-green-s
+        disabled:border-text-s
         bg-transparent
         rounded-lg border-2
         p-0.5 pl-2
         focus:outline-none
         text-left
-        placeholder:text-text-secondary
+        placeholder:text-text-s
         shadow-md
     }
     .borderless-input {
         @apply
-        text-text-primary
-        focus:bg-bg-secondary
-        hover:bg-bg-secondary
-        border-text-secondary
-        bg-bg-secondary
-        disabled:bg-bg-primary
+        text-text
+        focus:bg-green-s
+        hover:bg-green-s
+        border-text-s
+        bg-green-s
+        disabled:bg-green
         rounded-lg
         focus:outline-none
         p-1 pl-2
-        placeholder:text-text-secondary
+        placeholder:text-text-s
     }
     .meta-data-input-container {
         @apply flex-col justify-end space-y-2 w-full
@@ -46,8 +46,8 @@
         pb-1.5
         border-none
         outline-none
-        text-text-primary
-        placeholder:text-text-secondary
+        text-text
+        placeholder:text-text-s
         shadow-md
         mt-2 mb-2
     }

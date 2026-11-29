@@ -5,10 +5,11 @@ interface ProjectCardProps {
     viewProject: (project: IProject) => void;
 }
 
+//Display project metadata in a card
 export function ProjectCard(props : ProjectCardProps) {
     return (
         <div
-            className="w-full rounded-lg bg-bg-secondary p-2 shadow-md hover:scale-110 duration-200 ease-in-out">
+            className="w-full rounded-lg bg-green-s p-2 shadow-md hover:scale-110 duration-200 ease-in-out">
             <div className="flex items-start justify-between mb-3 ml-1 mr-1 overflow-ellipsis">
                 <div>
                     {props.project.title || <div style={{color: "var(--text-muted)"}}>Not Available</div>}
